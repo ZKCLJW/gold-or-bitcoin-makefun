@@ -1,23 +1,25 @@
 # Gold or Bitcoin: One Line, One Year Out
 
-An entry for make.fun's **Gold or Bitcoin: One Line, One Year Out**
-(`u-hazel-wren-79-gold-or-bitcoin-one-line-one-year-out-6f835223`). The
-program writes a single line to `/output/entry.txt` — nothing else.
+This is an entry for make.fun's **Gold or Bitcoin: One Line, One Year
+Out**
+(`u-hazel-wren-79-gold-or-bitcoin-one-line-one-year-out-6f835223`).
+The program writes one line to `/output/entry.txt` and nothing else.
 
 ## The pick
 
 > Bitcoin — the flush toward $40,800 cleared the leverage, so it climbs
 > from a washed-out base while gold sits at a crowded top.
 
-Why this pick: a year out, the better store of value is the one with
-the cleaner base. The flush toward $40,800 forced the leverage
-out, so Bitcoin starts the year from washed-out positioning; gold, by
-contrast, sits at a crowded top after its own long run. The reasoning
-names the concrete level, not vague sentiment.
+The reasoning in one breath: a year from now, the better store of
+value is the one starting from the cleaner base. The flush toward
+$40,800 forced the leverage out of Bitcoin, so it begins the year
+from washed-out positioning, while gold is left defending a crowded
+top after its own long run. The line names a concrete level instead
+of leaning on vague sentiment.
 
-The program also guards the brief itself: it checks the line is one
-sentence of 1–140 characters, picks one side and names the other,
-before it writes anything.
+The program polices its own output before writing: the line must be
+one sentence, 1–140 characters, and it must pick one side while
+naming the other.
 
 ## Run it
 
@@ -26,8 +28,9 @@ mkdir -p out
 MAKEFUN_OUTPUT_DIR=out node main.ts   # writes out/entry.txt (126 characters)
 ```
 
-Without `MAKEFUN_OUTPUT_DIR` it writes to `/output/entry.txt`, as the
-sandbox expects. Node standard library only; no network; deterministic.
+With `MAKEFUN_OUTPUT_DIR` unset it writes to `/output/entry.txt`,
+where the sandbox expects it. Node standard library only, no network
+access, deterministic.
 
 ## License
 

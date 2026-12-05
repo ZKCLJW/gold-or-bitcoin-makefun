@@ -1,59 +1,57 @@
 // Gold or Bitcoin: One Line, One Year Out — entry program.
 //
-// Writes exactly one line to /output/entry.txt (or to the directory
-// $MAKEFUN_OUTPUT_DIR names). Node standard library only, no network,
-// same bytes on every run.
+// All this program does is write one line to /output/entry.txt (or
+// to the directory MAKEFUN_OUTPUT_DIR names). Node standard library
+// only, no network, identical bytes on every run.
 //
-// The pick, a year out: Bitcoin. The flush toward $40,800 cleared
+// The pick for a year out: Bitcoin. The flush toward $40,800 cleared
 // the leverage, so it climbs from a washed-out base while gold sits
 // at a crowded top nobody wants to chase.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import * as fs from "node:fs";
+import * as path from "node:path";
 
-const LINE =
+const PICK =
   "Bitcoin — the flush toward $40,800 cleared the leverage, so it climbs from a washed-out base while gold sits at a crowded top.";
 
-type Problem = string;
-
-function validate(text: string): Problem[] {
-  const problems: Problem[] = [];
-  const chars = [...text].length;
-  if (chars < 1 || chars > 140) {
-    problems.push(`entry must be 1..140 characters, got ${chars}`);
+function checkPick(line: string): string[] {
+  const faults: string[] = [];
+  const total = Array.from(line).length;
+  if (total < 1 || total > 140) {
+    faults.push(`the pick must run 1-140 characters; it runs ${total}`);
   }
-  if (text.trim().length === 0) {
-    problems.push("entry must not be only whitespace");
+  if (line.trim().length === 0) {
+    faults.push("the pick must not be empty");
   }
-  if (text.includes("\n") || text.includes("\r")) {
-    problems.push("entry must be a single line");
+  if (line.indexOf("\n") !== -1 || line.indexOf("\r") !== -1) {
+    faults.push("the pick must be a single line");
   }
-  const endings = (text.match(/[.!?]/g) ?? []).length;
-  if (endings !== 1 || !/[.!?]$/.test(text)) {
-    problems.push("entry must be exactly one sentence");
+  const closers = (line.match(/[.!?]/g) || []).length;
+  if (closers !== 1 || !/[.!?]$/.test(line)) {
+    faults.push("the pick must be exactly one sentence");
   }
-  if (!/^Bitcoin/.test(text) || !/gold/i.test(text)) {
-    problems.push("entry must pick one side and name the other");
+  if (!line.startsWith("Bitcoin") || !/gold/i.test(line)) {
+    faults.push("the pick must choose one side and name the other");
   }
-  return problems;
+  return faults;
 }
 
-function main(): void {
-  const problems = validate(LINE);
-  if (problems.length > 0) {
-    throw new Error(`invalid entry: ${problems.join("; ")}`);
+function run(): void {
+  const faults = checkPick(PICK);
+  if (faults.length > 0) {
+    throw new Error(`pick rejected: ${faults.join("; ")}`);
   }
-  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-  mkdirSync(outDir, { recursive: true });
-  const outPath = join(outDir, "entry.txt");
-  writeFileSync(outPath, LINE, "utf8");
-  // Round-trip check: what landed on disk must be exactly the text
-  // that passed validation — a partial write must fail loudly here
-  // rather than ship a truncated entry to the judge.
-  const onDisk = readFileSync(outPath, "utf8");
-  if (onDisk !== LINE) {
-    throw new Error("entry.txt on disk differs from the validated text");
+  const folder = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  fs.mkdirSync(folder, { recursive: true });
+  const dest = path.join(folder, "entry.txt");
+  fs.writeFileSync(dest, PICK, "utf8");
+  // Confirm the write: read the file back and compare it with the
+  // pick that passed the checks, so a truncated write fails here
+  // instead of sending a broken entry to the judge.
+  const written = fs.readFileSync(dest, "utf8");
+  if (written !== PICK) {
+    throw new Error("entry.txt on disk does not match the checked pick");
   }
-  console.log(`wrote entry.txt (${[...LINE].length} characters)`);
+  console.log(`wrote entry.txt (${Array.from(PICK).length} characters)`);
 }
 
-main();
+run();
