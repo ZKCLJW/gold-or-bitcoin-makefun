@@ -4,14 +4,14 @@
 // $MAKEFUN_OUTPUT_DIR names). Node standard library only, no network,
 // same bytes on every run.
 //
-// The pick, a year out: Bitcoin. The December flush to $40,843 washed
-// out the leverage, so it rises from a clean base while gold defends
-// a crowded top.
+// The pick, a year out: Bitcoin. The flush toward $40,800 cleared
+// the leverage, so it climbs from a washed-out base while gold sits
+// at a crowded top nobody wants to chase.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "Bitcoin — the flush to $40,843 washed out the leverage, so it rises from a clean base while gold defends a crowded top.";
+  "Bitcoin — the flush toward $40,800 cleared the leverage, so it climbs from a washed-out base while gold sits at a crowded top.";
 
 type Problem = string;
 

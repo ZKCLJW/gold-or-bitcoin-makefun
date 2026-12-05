@@ -6,11 +6,11 @@ program writes a single line to `/output/entry.txt` — nothing else.
 
 ## The pick
 
-> Bitcoin — the flush to $40,843 washed out the leverage, so it rises
-> from a clean base while gold defends a crowded top.
+> Bitcoin — the flush toward $40,800 cleared the leverage, so it climbs
+> from a washed-out base while gold sits at a crowded top.
 
 Why this pick: a year out, the better store of value is the one with
-the cleaner base. The December flush to $40,843 forced the leverage
+the cleaner base. The flush toward $40,800 forced the leverage
 out, so Bitcoin starts the year from washed-out positioning; gold, by
 contrast, sits at a crowded top after its own long run. The reasoning
 names the concrete level, not vague sentiment.
@@ -23,7 +23,7 @@ before it writes anything.
 
 ```sh
 mkdir -p out
-MAKEFUN_OUTPUT_DIR=out node main.ts   # writes out/entry.txt (119 characters)
+MAKEFUN_OUTPUT_DIR=out node main.ts   # writes out/entry.txt (126 characters)
 ```
 
 Without `MAKEFUN_OUTPUT_DIR` it writes to `/output/entry.txt`, as the
